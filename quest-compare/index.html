@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quest 3 vs Quest 3S — Used Market Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a1612;
+      --ink-soft: #3d352c;
+      --paper: #f3ebe0;
+      --sand: #e4d5c1;
+      --ember: #c45c26;
+      --ember-deep: #9a3f12;
+      --teal: #1f6b63;
+      --teal-soft: #2a8a80;
+      --mist: rgba(243, 235, 224, 0.92);
+      --glass: rgba(255, 250, 244, 0.78);
+      --shadow: 0 24px 60px rgba(26, 22, 18, 0.28);
+      --slide-pad: clamp(1.25rem, 4vw, 3.5rem);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: "Outfit", sans-serif;
+      color: var(--ink);
+      background: #1a1612;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 90% 70% at 12% 18%, rgba(196, 92, 38, 0.35), transparent 55%),
+        radial-gradient(ellipse 70% 60% at 88% 12%, rgba(31, 107, 99, 0.32), transparent 50%),
+        radial-gradient(ellipse 80% 50% at 50% 100%, rgba(228, 213, 193, 0.18), transparent 45%),
+        linear-gradient(160deg, #2a221a 0%, #1a1612 45%, #0f1c1a 100%);
+      animation: atmosphere 18s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.07;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    @keyframes atmosphere {
+      from { filter: hue-rotate(0deg) brightness(1); }
+      to { filter: hue-rotate(8deg) brightness(1.05); }
+    }
+
+    .deck {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      width: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(1rem, 3vw, 2.5rem);
+      padding: var(--slide-pad);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s;
+      pointer-events: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .slide.exit {
+      opacity: 0;
+      transform: translateY(-12px) scale(0.99);
+    }
+
+    .copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+      max-width: 36rem;
+      align-self: center;
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sand);
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .slide.active .kicker {
+      animation: rise 0.6s 0.08s ease forwards;
+    }
+
+    h1, h2 {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--paper);
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .slide.active h1,
+    .slide.active h2 {
+      animation: rise 0.65s 0.16s ease forwards;
+    }
+
+    h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); }
+    h2 { font-size: clamp(1.85rem, 4vw, 3.1rem); }
+
+    .lede, .body {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      line-height: 1.55;
+      color: rgba(243, 235, 224, 0.88);
+      font-weight: 300;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .slide.active .lede,
+    .slide.active .body {
+      animation: rise 0.65s 0.28s ease forwards;
+    }
+
+    .specs {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 0.4rem;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .slide.active .specs {
+      animation: rise 0.65s 0.36s ease forwards;
+    }
+
+    .spec {
+      display: grid;
+      grid-template-columns: 7.5rem 1fr;
+      gap: 0.75rem;
+      align-items: baseline;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(243, 235, 224, 0.14);
+    }
+
+    .spec dt {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sand);
+    }
+
+    .spec dd {
+      color: var(--paper);
+      font-weight: 400;
+      font-size: 0.98rem;
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .slide.active .compare-row {
+      animation: rise 0.65s 0.36s ease forwards;
+    }
+
+    .pill {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 1rem;
+      padding: 1rem 1.1rem;
+      color: var(--ink);
+    }
+
+    .pill strong {
+      display: block;
+      font-family: "Fraunces", serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+      color: var(--ember-deep);
+    }
+
+    .pill.favor strong { color: var(--teal); }
+
+    .pill p {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .visual {
+      position: relative;
+      border-radius: 1.4rem;
+      overflow: hidden;
+      min-height: min(68vh, 640px);
+      box-shadow: var(--shadow);
+      align-self: center;
+      background: #2a241c;
+      opacity: 0;
+      transform: translateX(24px) scale(0.98);
+    }
+
+    .slide.active .visual {
+      animation: slideIn 0.75s 0.12s ease forwards;
+    }
+
+    .visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.04);
+      transition: transform 8s ease;
+    }
+
+    .slide.active .visual img {
+      transform: scale(1);
+    }
+
+    .visual .caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 1.1rem 1.25rem;
+      background: linear-gradient(transparent, rgba(18, 14, 10, 0.82));
+      color: rgba(243, 235, 224, 0.9);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-slide {
+      grid-template-columns: 1fr;
+      place-items: end stretch;
+      padding: 0;
+    }
+
+    .hero-slide .visual {
+      position: absolute;
+      inset: 0;
+      border-radius: 0;
+      min-height: 100%;
+      box-shadow: none;
+      transform: none;
+      opacity: 1;
+      animation: none;
+    }
+
+    .hero-slide.active .visual {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .hero-slide .visual img {
+      object-position: center 35%;
+    }
+
+    .hero-slide .copy {
+      position: relative;
+      z-index: 2;
+      max-width: min(42rem, 92vw);
+      margin: 0 0 clamp(2rem, 8vh, 5rem) var(--slide-pad);
+      padding: 1.5rem 1.6rem 1.6rem;
+      background: linear-gradient(135deg, rgba(26, 22, 18, 0.72), rgba(26, 22, 18, 0.45));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 235, 224, 0.14);
+      border-radius: 1.25rem;
+    }
+
+    .brand {
+      font-family: "Fraunces", serif;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 700;
+      color: var(--paper);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.42em;
+      font-family: "Outfit", sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 0.55rem;
+    }
+
+    .cta-hint {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: rgba(243, 235, 224, 0.7);
+      letter-spacing: 0.06em;
+    }
+
+    .price-grid {
+      display: grid;
+      gap: 0.7rem;
+      margin-top: 0.35rem;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .slide.active .price-grid {
+      animation: rise 0.65s 0.36s ease forwards;
+    }
+
+    .price-card {
+      background: var(--glass);
+      border-radius: 0.9rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--ink);
+    }
+
+    .price-card h3 {
+      font-family: "Fraunces", serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .price-card .range {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ember-deep);
+    }
+
+    .price-card .meta {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin-top: 0.2rem;
+    }
+
+    .verdict {
+      margin-top: 0.5rem;
+      padding: 1rem 1.1rem;
+      border-left: 3px solid var(--teal-soft);
+      background: rgba(31, 107, 99, 0.18);
+      border-radius: 0 0.75rem 0.75rem 0;
+      color: var(--paper);
+      font-size: 1.05rem;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .slide.active .verdict {
+      animation: rise 0.65s 0.42s ease forwards;
+    }
+
+    .chrome {
+      position: fixed;
+      z-index: 5;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem var(--slide-pad) 1.1rem;
+      background: linear-gradient(transparent, rgba(12, 10, 8, 0.75));
+      pointer-events: none;
+    }
+
+    .chrome > * { pointer-events: auto; }
+
+    .progress {
+      display: flex;
+      gap: 0.4rem;
+      flex: 1;
+      max-width: 18rem;
+    }
+
+    .dot {
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(243, 235, 224, 0.25);
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .dot.on {
+      background: var(--ember);
+      transform: scaleY(1.5);
+    }
+
+    .nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .nav button {
+      appearance: none;
+      border: 1px solid rgba(243, 235, 224, 0.28);
+      background: rgba(26, 22, 18, 0.55);
+      color: var(--paper);
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav button:hover {
+      background: rgba(196, 92, 38, 0.55);
+      border-color: rgba(243, 235, 224, 0.5);
+    }
+
+    .nav button:active { transform: scale(0.94); }
+
+    .slide-count {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: rgba(243, 235, 224, 0.65);
+      min-width: 4.5rem;
+      text-align: right;
+    }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @media (max-width: 860px) {
+      .slide {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        overflow-y: auto;
+        align-content: start;
+      }
+
+      .copy {
+        max-width: none;
+        order: 1;
+        padding-bottom: 4.5rem;
+      }
+
+      .visual {
+        order: 0;
+        min-height: 38vh;
+        max-height: 42vh;
+      }
+
+      .hero-slide .copy {
+        margin: auto var(--slide-pad) 5rem;
+      }
+
+      .compare-row,
+      .spec {
+        grid-template-columns: 1fr;
+      }
+
+      .spec { gap: 0.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .slide { transform: none; }
+      .slide.active .kicker,
+      .slide.active h1,
+      .slide.active h2,
+      .slide.active .lede,
+      .slide.active .body,
+      .slide.active .specs,
+      .slide.active .compare-row,
+      .slide.active .price-grid,
+      .slide.active .verdict,
+      .slide.active .visual {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck" aria-live="polite">
+    <!-- 1. Hero -->
+    <section class="slide hero-slide active" data-slide="0" aria-label="Title">
+      <div class="visual">
+        <img src="images/Meta_Quest_3_front_View.jpg" alt="Meta Quest 3 headset front view" />
+      </div>
+      <div class="copy">
+        <p class="brand"><span>Used market · Nov 2026</span>Quest 3 vs Quest 3S</p>
+        <p class="lede">Same chip. Same library. Different glass, sensors, and street prices — a soft lean toward the Quest 3 when the gap is small.</p>
+        <p class="cta-hint">Arrow keys · Space · swipe · tap dots</p>
+      </div>
+    </section>
+
+    <!-- 2. Shared platform -->
+    <section class="slide" data-slide="1" aria-label="Shared platform">
+      <div class="copy">
+        <p class="kicker">Shared foundation</p>
+        <h2>XR2 Gen 2, one library</h2>
+        <p class="body">Both headsets run Qualcomm’s Snapdragon XR2 Gen 2 and share Meta’s full Quest Store catalog. Controllers, passthrough apps, and social features feel familiar either way — the split is optics, mixed reality hardware, and what you pay used.</p>
+        <dl class="specs">
+          <div class="spec"><dt>Chip</dt><dd>Snapdragon XR2 Gen 2 on both</dd></div>
+          <div class="spec"><dt>Software</dt><dd>Same Horizon OS / Quest library</dd></div>
+          <div class="spec"><dt>Form</dt><dd>Standalone all-in-one VR / MR</dd></div>
+        </dl>
+      </div>
+      <div class="visual">
+        <img src="images/Meta_Quest_3_-_1.jpg" alt="Meta Quest 3 and controllers on a desk" />
+        <p class="caption">Quest 3 — Wikimedia Commons</p>
+      </div>
+    </section>
+
+    <!-- 3. Optics -->
+    <section class="slide" data-slide="2" aria-label="Optics comparison">
+      <div class="copy">
+        <p class="kicker">Where you look</p>
+        <h2>Pancake clarity vs Fresnel value</h2>
+        <p class="body">Quest 3’s pancake lenses and higher panel resolution open a wider, sharper sweet spot. Quest 3S keeps lighter Fresnel optics at a lower used price — fine for many games, softer at the edges.</p>
+        <div class="compare-row">
+          <div class="pill favor">
+            <strong>Quest 3</strong>
+            <p>2064×2208 per eye · ~110° FOV · pancake lenses</p>
+          </div>
+          <div class="pill">
+            <strong>Quest 3S</strong>
+            <p>1832×1920 per eye · ~96° FOV · Fresnel lenses</p>
+          </div>
+        </div>
+      </div>
+      <div class="visual">
+        <img src="images/Lens_inside_Meta_Quest_3_-_1.jpg" alt="Close-up of Meta Quest 3 pancake lenses" />
+        <p class="caption">Quest 3 pancake lenses</p>
+      </div>
+    </section>
+
+    <!-- 4. Quest 3 strengths -->
+    <section class="slide" data-slide="3" aria-label="Quest 3 strengths">
+      <div class="copy">
+        <p class="kicker">Quest 3 edge</p>
+        <h2>Depth sensing &amp; all-day comfort</h2>
+        <p class="body">A hardware depth sensor sharpens mixed-reality occlusion and room understanding. Many owners also find the Quest 3’s weight balance and facial interface more forgiving for longer sessions — the headset that makes MR feel less like a demo.</p>
+        <dl class="specs">
+          <div class="spec"><dt>MR</dt><dd>Depth sensor for better scene mesh</dd></div>
+          <div class="spec"><dt>Wear</dt><dd>Often preferred for longer play</dd></div>
+          <div class="spec"><dt>Look</dt><dd>Thinner front profile with pancakes</dd></div>
+        </dl>
+      </div>
+      <div class="visual">
+        <img src="images/Man_wearing_Oculus_Meta_Quest_3_(cropped).jpg" alt="Person wearing a Meta Quest 3 headset" />
+        <p class="caption">Worn Quest 3 — comfort in the wild</p>
+      </div>
+    </section>
+
+    <!-- 5. Quest 3S strengths -->
+    <section class="slide" data-slide="4" aria-label="Quest 3S strengths">
+      <div class="copy">
+        <p class="kicker">Quest 3S edge</p>
+        <h2>Low-light tracking &amp; a bit more juice</h2>
+        <p class="body">Infrared illuminators help controllers and headset tracking hold up when the room gets dim — a quiet win for evening play. Battery life also tends to stretch a little further than the Quest 3, which matters on longer sessions without a pack.</p>
+        <dl class="specs">
+          <div class="spec"><dt>Tracking</dt><dd>IR helpers for dim rooms</dd></div>
+          <div class="spec"><dt>Battery</dt><dd>Slightly longer typical runtime</dd></div>
+          <div class="spec"><dt>Price</dt><dd>Cheaper new and used entry</dd></div>
+        </dl>
+      </div>
+      <div class="visual">
+        <img src="images/Meta_Quest_3s_with_controllers.jpg" alt="Meta Quest 3S with Touch controllers" />
+        <p class="caption">Quest 3S with controllers</p>
+      </div>
+    </section>
+
+    <!-- 6. Used market -->
+    <section class="slide" data-slide="5" aria-label="Used market prices">
+      <div class="copy">
+        <p class="kicker">November 2026 street prices</p>
+        <h2>What used units actually fetch</h2>
+        <p class="body">MSRP still anchors the new aisle; the secondary market is where most buyers decide. Figures below are typical private-sale / refurb ranges — always check batteries, lenses, and controller drift.</p>
+        <div class="price-grid">
+          <div class="price-card">
+            <h3>Quest 3 (512GB)</h3>
+            <p class="range">~$300–$375 used</p>
+            <p class="meta">Fair band ~$250–$400 · New MSRP $599.99</p>
+          </div>
+          <div class="price-card">
+            <h3>Quest 3S</h3>
+            <p class="range">~$200–$250 used</p>
+            <p class="meta">New from $349.99</p>
+          </div>
+        </div>
+      </div>
+      <div class="visual">
+        <img src="images/Meta_Quest_3_display_unit.jpg" alt="Meta Quest 3 retail display unit" />
+        <p class="caption">Retail presence — used market sits well below</p>
+      </div>
+    </section>
+
+    <!-- 7. Soft verdict -->
+    <section class="slide" data-slide="6" aria-label="Verdict">
+      <div class="copy">
+        <p class="kicker">Soft verdict</p>
+        <h2>Lean Quest 3 if the gap is ~$100</h2>
+        <p class="body">If a clean used Quest 3 lands within about a hundred dollars of a used 3S, the optics and MR depth sensor usually repay the bump — same games, nicer glass. Stretch further only if pancake clarity and mixed reality matter to you; otherwise the 3S remains a sharp budget pick.</p>
+        <p class="verdict">Not a hard sell — just the quieter recommendation when prices are close: buy the used Quest 3.</p>
+      </div>
+      <div class="visual">
+        <img src="images/Meta_Quest_3S.jpg" alt="Meta Quest 3S headset" />
+        <p class="caption">3S keeps the door open when every dollar counts</p>
+      </div>
+    </section>
+
+    <!-- 8. Closing side-by-side feel -->
+    <section class="slide" data-slide="7" aria-label="Closing">
+      <div class="copy">
+        <p class="kicker">One more look</p>
+        <h2>Same world. Pick your window.</h2>
+        <p class="body">Both headsets deliver modern standalone VR. Choose 3S to spend less and keep playing after dark; choose used Quest 3 when you can stretch a little for the view you’ll stare through for years.</p>
+        <div class="compare-row">
+          <div class="pill favor">
+            <strong>Stretch ~$100 → 3</strong>
+            <p>Pancakes, FOV, depth MR, comfort</p>
+          </div>
+          <div class="pill">
+            <strong>Hold the line → 3S</strong>
+            <p>IR tracking, battery, lower used ask</p>
+          </div>
+        </div>
+      </div>
+      <div class="visual">
+        <img src="images/Meta_Quest_3_-_3.jpg" alt="Meta Quest 3 angled product photo" />
+        <p class="caption">Quest 3 — the soft favorite when prices converge</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="chrome">
+    <div class="progress" id="progress" role="tablist" aria-label="Slides"></div>
+    <div class="nav">
+      <button type="button" id="prev" aria-label="Previous slide">←</button>
+      <button type="button" id="next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-count" id="count">01 / 08</div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const progress = document.getElementById("progress");
+      const count = document.getElementById("count");
+      const prevBtn = document.getElementById("prev");
+      const nextBtn = document.getElementById("next");
+      let index = 0;
+      let locked = false;
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement("button");
+        dot.className = "dot" + (i === 0 ? " on" : "");
+        dot.type = "button";
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", "Go to slide " + (i + 1));
+        dot.addEventListener("click", () => go(i));
+        progress.appendChild(dot);
+      });
+
+      const dots = Array.from(progress.querySelectorAll(".dot"));
+
+      function pad(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function go(next) {
+        if (locked) return;
+        const total = slides.length;
+        next = ((next % total) + total) % total;
+        if (next === index) return;
+        locked = true;
+        const current = slides[index];
+        const incoming = slides[next];
+        current.classList.remove("active");
+        current.classList.add("exit");
+        incoming.classList.add("active");
+        index = next;
+        dots.forEach((d, i) => d.classList.toggle("on", i === index));
+        count.textContent = pad(index + 1) + " / " + pad(total);
+        setTimeout(() => {
+          current.classList.remove("exit");
+          locked = false;
+        }, 480);
+      }
+
+      prevBtn.addEventListener("click", () => go(index - 1));
+      nextBtn.addEventListener("click", () => go(index + 1));
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault();
+          go(index + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          go(index - 1);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          go(0);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          go(slides.length - 1);
+        }
+      });
+
+      let touchX = null;
+      window.addEventListener(
+        "touchstart",
+        (e) => {
+          touchX = e.changedTouches[0].screenX;
+        },
+        { passive: true }
+      );
+      window.addEventListener(
+        "touchend",
+        (e) => {
+          if (touchX === null) return;
+          const dx = e.changedTouches[0].screenX - touchX;
+          touchX = null;
+          if (Math.abs(dx) < 48) return;
+          if (dx < 0) go(index + 1);
+          else go(index - 1);
+        },
+        { passive: true }
+      );
+    })();
+  </script>
+</body>
+</html>
