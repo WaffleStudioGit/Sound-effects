@@ -109,12 +109,10 @@
       text-transform: uppercase;
       color: var(--sand);
       font-weight: 500;
-      opacity: 0;
-      transform: translateY(10px);
     }
 
-    .slide.active .kicker {
-      animation: rise 0.6s 0.08s ease forwards;
+    .slide.animating .kicker {
+      animation: rise 0.6s 0.08s ease both;
     }
 
     h1, h2 {
@@ -123,13 +121,11 @@
       line-height: 1.08;
       letter-spacing: -0.02em;
       color: var(--paper);
-      opacity: 0;
-      transform: translateY(14px);
     }
 
-    .slide.active h1,
-    .slide.active h2 {
-      animation: rise 0.65s 0.16s ease forwards;
+    .slide.animating h1,
+    .slide.animating h2 {
+      animation: rise 0.65s 0.16s ease both;
     }
 
     h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); }
@@ -140,25 +136,21 @@
       line-height: 1.55;
       color: rgba(243, 235, 224, 0.88);
       font-weight: 300;
-      opacity: 0;
-      transform: translateY(12px);
     }
 
-    .slide.active .lede,
-    .slide.active .body {
-      animation: rise 0.65s 0.28s ease forwards;
+    .slide.animating .lede,
+    .slide.animating .body {
+      animation: rise 0.65s 0.28s ease both;
     }
 
     .specs {
       display: grid;
       gap: 0.65rem;
       margin-top: 0.4rem;
-      opacity: 0;
-      transform: translateY(12px);
     }
 
-    .slide.active .specs {
-      animation: rise 0.65s 0.36s ease forwards;
+    .slide.animating .specs {
+      animation: rise 0.65s 0.36s ease both;
     }
 
     .spec {
@@ -188,12 +180,10 @@
       grid-template-columns: 1fr 1fr;
       gap: 0.75rem;
       margin-top: 0.5rem;
-      opacity: 0;
-      transform: translateY(12px);
     }
 
-    .slide.active .compare-row {
-      animation: rise 0.65s 0.36s ease forwards;
+    .slide.animating .compare-row {
+      animation: rise 0.65s 0.36s ease both;
     }
 
     .pill {
@@ -229,12 +219,10 @@
       box-shadow: var(--shadow);
       align-self: center;
       background: #2a241c;
-      opacity: 0;
-      transform: translateX(24px) scale(0.98);
     }
 
-    .slide.active .visual {
-      animation: slideIn 0.75s 0.12s ease forwards;
+    .slide.animating .visual {
+      animation: slideIn 0.75s 0.12s ease both;
     }
 
     .visual img {
@@ -332,12 +320,10 @@
       display: grid;
       gap: 0.7rem;
       margin-top: 0.35rem;
-      opacity: 0;
-      transform: translateY(12px);
     }
 
-    .slide.active .price-grid {
-      animation: rise 0.65s 0.36s ease forwards;
+    .slide.animating .price-grid {
+      animation: rise 0.65s 0.36s ease both;
     }
 
     .price-card {
@@ -375,12 +361,10 @@
       color: var(--paper);
       font-size: 1.05rem;
       line-height: 1.5;
-      opacity: 0;
-      transform: translateY(12px);
     }
 
-    .slide.active .verdict {
-      animation: rise 0.65s 0.42s ease forwards;
+    .slide.animating .verdict {
+      animation: rise 0.65s 0.42s ease both;
     }
 
     .chrome {
@@ -502,18 +486,19 @@
         transition: none !important;
       }
       .slide { transform: none; }
-      .slide.active .kicker,
-      .slide.active h1,
-      .slide.active h2,
-      .slide.active .lede,
-      .slide.active .body,
-      .slide.active .specs,
-      .slide.active .compare-row,
-      .slide.active .price-grid,
-      .slide.active .verdict,
-      .slide.active .visual {
+      .slide.animating .kicker,
+      .slide.animating h1,
+      .slide.animating h2,
+      .slide.animating .lede,
+      .slide.animating .body,
+      .slide.animating .specs,
+      .slide.animating .compare-row,
+      .slide.animating .price-grid,
+      .slide.animating .verdict,
+      .slide.animating .visual {
         opacity: 1;
         transform: none;
+        animation: none !important;
       }
     }
   </style>
@@ -715,14 +700,15 @@
         locked = true;
         const current = slides[index];
         const incoming = slides[next];
-        current.classList.remove("active");
+        current.classList.remove("active", "animating");
         current.classList.add("exit");
-        incoming.classList.add("active");
+        incoming.classList.add("active", "animating");
         index = next;
         dots.forEach((d, i) => d.classList.toggle("on", i === index));
         count.textContent = pad(index + 1) + " / " + pad(total);
         setTimeout(() => {
           current.classList.remove("exit");
+          incoming.classList.remove("animating");
           locked = false;
         }, 480);
       }
